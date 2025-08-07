@@ -1,0 +1,43 @@
+Set up and run flask backend
+
+cd server
+
+python3 -m venv venv
+source venv/bin/activate   # Mac/Linux
+venv\Scripts\activate      # Windows
+
+pip install flask flask-cors tensorflow pillow
+
+python run.py
+
+http://127.0.0.1:5000
+
+
+setup an drun react frontend
+cd client
+
+npm install
+
+npm start
+
+http://localhost:3000
+
+
+Connect React to flask
+
+The frontend makes requests to /api/predict.
+
+In client/package.json, add:
+"proxy": "http://127.0.0.1:5000"
+
+This ensures that API calls from React are forwarded to Flask when in development.
+
+
+
+test the flow
+
+Open http://localhost:3000 in your browser.
+
+Navigate to Detect Lesion and try uploading an image (Flask will process it).
+
+You should see the mock prediction results from the backend.
